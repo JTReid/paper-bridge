@@ -11,7 +11,7 @@ test.describe('mobile negative workflows', () => {
 
     await page.getByTestId('document-share-submit').click();
 
-    await expect(page.getByRole('dialog', { name: 'Share Documents' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Share Document' })).toBeVisible();
     expect(await page.getByTestId('document-share-recipient-email').evaluate((input) => input.validity.valueMissing)).toBe(true);
   });
 

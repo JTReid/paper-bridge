@@ -7,6 +7,6 @@ class DocumentShareMailerPreviewTest < ActiveSupport::TestCase
 
     assert email.to.present?
     assert email.subject.present?
-    assert_includes email.body.encoded, "Original files are attached"
+    assert_includes email.body.encoded, "original file is attached"
   end
 end

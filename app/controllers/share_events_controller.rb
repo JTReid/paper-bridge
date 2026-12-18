@@ -4,58 +4,57 @@ class ShareEventsController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    documents = selected_documents
+    document = selected_document
     share_event = build_share_event
 
-    if documents.empty?
-      redirect_back fallback_location: documents_path_fallback, alert: "Choose at least one document to share."
+    if document.nil?
+      redirect_back fallback_location: documents_path_fallback, alert: "Choose a document to share."
       return
     end
 
-    if total_attachment_bytes(documents) > MAX_ATTACHMENT_BYTES
-      redirect_back fallback_location: documents_path_fallback, alert: "Selected files are too large to send by email."
+    if attachment_bytes(document) > MAX_ATTACHMENT_BYTES
+      redirect_back fallback_location: documents_path_fallback, alert: "This file is too large to send by email."
       return
     end
 
     share_event.save!
-    share_event.documents = documents
+    share_event.documents = [ document ]
 
     DocumentShareMailer.with(share_event: share_event).share.deliver_now
     share_event.mark_sent!
 
-    redirect_back fallback_location: documents_path_fallback, notice: "Documents shared with #{share_event.recipient_email}."
+    redirect_back fallback_location: documents_path_fallback, notice: "Document shared with #{share_event.recipient_email}."
   rescue ActiveRecord::RecordInvalid => e
     redirect_back fallback_location: documents_path_fallback, alert: e.record.errors.full_messages.to_sentence
   rescue StandardError => e
     share_event&.mark_failed!(e) if share_event&.persisted?
     log_share_delivery_failure(e, share_event)
-    redirect_back fallback_location: documents_path_fallback, alert: "Documents could not be shared."
+    redirect_back fallback_location: documents_path_fallback, alert: "Document could not be shared."
   end
 
   private
 
     def share_event_params
-      params.require(:share_event).permit(:recipient_email, :subject, :message, document_ids: [])
+      params.require(:share_event).permit(:recipient_email, :reply_to_email, :subject, :message, :document_id)
     end
 
-    def selected_documents
-      ids = Array(share_event_params[:document_ids]).compact_blank.uniq
-
-      current_account.documents.with_attached_file.where(id: ids).order(:created_at).to_a
+    def selected_document
+      current_account.documents.with_attached_file.find_by(id: share_event_params[:document_id])
     end
 
     def build_share_event
       current_account.share_events.new(
         sender: current_user,
         recipient_email: share_event_params[:recipient_email],
+        reply_to_email: share_event_params[:reply_to_email],
         subject: share_event_params[:subject],
         message: share_event_params[:message],
         status: :pending
       )
     end
 
-    def total_attachment_bytes(documents)
-      documents.sum { |document| document.file.attached? ? document.file.blob.byte_size : 0 }
+    def attachment_bytes(document)
+      document.file.attached? ? document.file.blob.byte_size : 0
     end
 
     def documents_path_fallback

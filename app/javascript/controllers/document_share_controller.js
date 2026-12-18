@@ -1,22 +1,14 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["checkbox", "modal", "recipientEmail", "selectedFields", "selectedSummary"]
+  static targets = ["documentId", "modal", "recipientEmail", "selectedSummary"]
 
+  // Each email shares only the document whose share button was clicked.
   open(event) {
     event.preventDefault()
 
-    const selectedCheckboxes = this.checkboxTargets.filter((checkbox) => checkbox.checked)
-    const clickedDocument = {
-      id: event.params.documentId?.toString(),
-      title: event.params.documentTitle
-    }
-    const selectedDocuments = selectedCheckboxes.length > 0 ? selectedCheckboxes.map((checkbox) => ({
-      id: checkbox.value,
-      title: checkbox.dataset.documentTitle
-    })) : [clickedDocument]
-
-    this.renderSelectedDocuments(selectedDocuments)
+    this.documentIdTarget.value = event.params.documentId
+    this.selectedSummaryTarget.textContent = event.params.documentTitle
     this.modalTarget.classList.remove("hidden")
     this.modalTarget.setAttribute("aria-hidden", "false")
     document.body.classList.add("overflow-hidden")
@@ -56,20 +48,6 @@ export default class extends Controller {
 
   disconnect() {
     document.body.classList.remove("overflow-hidden")
-  }
-
-  renderSelectedDocuments(documents) {
-    this.selectedFieldsTarget.replaceChildren(
-      ...documents.map((document) => {
-        const input = window.document.createElement("input")
-        input.type = "hidden"
-        input.name = "share_event[document_ids][]"
-        input.value = document.id
-        return input
-      })
-    )
-
-    this.selectedSummaryTarget.textContent = documents.length === 1 ? documents[0].title : `${documents.length} documents selected`
   }
 
   focusRecipientField() {

@@ -68,7 +68,8 @@ operational harness checks until matching implementation exists.
   as Stored—not processed, downloadable with immediately editable metadata,
   without entering the AI pipeline. See [Document Uploads](document-uploads.md).
 - Saved document selection supports selecting all currently shown rows, clearing
-  the selection, sharing, and bulk deletion. Deletion confirms the original
+  the selection, and bulk deletion. Sharing is one document at a time from each
+  row's share button. Deletion confirms the original
   filenames in a native modal dialog, keeps keyboard focus off the background,
   and returns to the active filename/category filters. Only documents in the
   current account and profile can be deleted.
