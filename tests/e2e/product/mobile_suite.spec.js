@@ -65,7 +65,7 @@ test.describe('mobile product surfaces', () => {
     await expect(page.getByRole('heading', { name: "Emma Greenfield's Documents" })).toBeVisible();
 
     await page.locator('[data-testid^="document-share-button-"]').first().click();
-    await expect(page.getByRole('dialog', { name: 'Share Documents' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Share Document' })).toBeVisible();
     await page.getByTestId('document-share-close').click();
 
     await page.locator('summary').first().click();

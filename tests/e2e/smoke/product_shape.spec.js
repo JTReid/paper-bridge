@@ -34,7 +34,7 @@ test('dependent workspace exposes implemented child workflows', async ({ page })
   await expect(page.locator('[data-testid^="document-row-"]').first()).toBeVisible();
 
   await page.locator('[data-testid^="document-share-button-"]').first().click();
-  await expect(page.getByRole('dialog', { name: 'Share Documents' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Share Document' })).toBeVisible();
   await page.getByTestId('document-share-recipient-select').selectOption('therapist@example.test');
   await expect(page.getByTestId('document-share-recipient-email')).toHaveValue('therapist@example.test');
   await page.getByTestId('document-share-close').click();

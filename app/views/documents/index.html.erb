@@ -62,10 +62,6 @@
           <span data-document-selection-target="count" data-testid="documents-selection-count"></span>
         </label>
         <div class="hidden flex-wrap gap-2" data-document-selection-target="actions" data-testid="documents-selection-actions">
-          <%= button_tag type: "button", class: "inline-flex h-9 items-center rounded-full border border-primary/20 bg-white px-4 text-xs font-medium text-primary transition-colors hover:bg-primary/5", data: { action: "document-share#open", testid: "documents-selection-share" } do %>
-            <%= pb_icon("share-2", class_name: "mr-1.5 h-3.5 w-3.5") %>
-            Share selected
-          <% end %>
           <%= button_tag type: "button", class: "inline-flex h-9 items-center rounded-full border border-red-200 bg-white px-4 text-xs font-medium text-red-700 transition-colors hover:bg-red-50", data: { action: "document-selection#openDelete", testid: "documents-selection-delete" } do %>
             <%= pb_icon("trash-2", class_name: "mr-1.5 h-3.5 w-3.5") %>
             Delete selected
@@ -76,10 +72,10 @@
 
       <%= render "list_rows" %>
 
-      <div class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/35 px-4 py-6 backdrop-blur-sm sm:px-6" data-document-share-target="modal" data-action="click->document-share#closeOnBackdrop keydown@window->document-share#closeWithKeyboard" data-testid="document-share-dialog" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="share-documents-title">
+      <div class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/35 px-4 py-6 backdrop-blur-sm sm:px-6" data-document-share-target="modal" data-action="click->document-share#closeOnBackdrop keydown@window->document-share#closeWithKeyboard" data-testid="document-share-dialog" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="share-document-title">
         <div class="mx-auto flex min-h-full w-full max-w-3xl items-center" data-document-share-backdrop="true">
           <%= form_with url: share_events_path(dependent_id: @dependent&.id), scope: :share_event, class: "w-full rounded-2xl border border-border/60 bg-white p-6 shadow-2xl shadow-slate-950/20 sm:p-7", data: { action: "click->document-share#keepOpen" } do |form| %>
-            <div data-document-share-target="selectedFields"></div>
+            <%= form.hidden_field :document_id, data: { document_share_target: "documentId" } %>
             <div class="mb-3 flex justify-end">
               <button type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border/70 bg-white text-slate-600 shadow-sm transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20" data-action="document-share#close" data-testid="document-share-close" aria-label="Close share dialog">
                 <%= pb_icon("x", class_name: "h-4 w-4") %>
@@ -87,8 +83,8 @@
             </div>
             <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
               <div>
-                <h2 id="share-documents-title" class="text-sm font-semibold text-foreground">Share Documents</h2>
-                <p class="mt-1 text-sm text-muted-foreground">Select one or more records below and send the original files by email.</p>
+                <h2 id="share-document-title" class="text-sm font-semibold text-foreground">Share Document</h2>
+                <p class="mt-1 text-sm text-muted-foreground">Send this document's summary and original file by email.</p>
                 <p class="mt-2 text-xs font-medium text-primary" data-document-share-target="selectedSummary"></p>
               </div>
               <div class="space-y-3">
@@ -96,9 +92,10 @@
                   <%= select_tag "care_team_recipient", options_for_select(@share_recipient_options), include_blank: "Choose care team email", class: "h-11 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/10", aria: { label: "Choose care team email" }, data: { action: "change->document-share#selectRecipient", testid: "document-share-recipient-select" } %>
                 <% end %>
                 <%= form.email_field :recipient_email, placeholder: "Recipient email", required: true, class: "h-11 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/10", data: { document_share_target: "recipientEmail", testid: "document-share-recipient-email" } %>
+                <%= form.email_field :reply_to_email, placeholder: "Reply-to email (optional)", class: "h-11 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/10", data: { testid: "document-share-reply-to-email" } %>
                 <%= form.text_field :subject, placeholder: "Subject (optional)", class: "h-11 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/10", data: { testid: "document-share-subject" } %>
                 <%= form.text_area :message, rows: 4, placeholder: "Message (optional)", class: "w-full resize-none rounded-xl border border-border bg-white px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/10", data: { testid: "document-share-message" } %>
-                <%= form.submit "Share Selected", class: "inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary/90", data: { testid: "document-share-submit" } %>
+                <%= form.submit "Send", class: "inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary/90", data: { testid: "document-share-submit" } %>
               </div>
             </div>
           <% end %>

@@ -27,6 +27,15 @@ module AdminDashboard
       Dependent.where(account: families).count
     end
 
+    # A profile has a care team once a family saves at least one member to it.
+    def care_team_count
+      care_team_members.distinct.count(:dependent_id)
+    end
+
+    def care_team_member_count
+      care_team_members.count
+    end
+
     def active_family_count
       families.where(id: Document.where(created_at: recent).select(:account_id))
         .or(families.where(id: AiAssistantQuery.where(created_at: recent).select(:account_id)))
@@ -63,6 +72,10 @@ module AdminDashboard
 
       def documents
         Document.where(account: families)
+      end
+
+      def care_team_members
+        CareTeamMembership.where(account: families)
       end
   end
 end

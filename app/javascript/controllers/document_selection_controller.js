@@ -2,7 +2,6 @@ import { Controller } from "@hotwired/stimulus"
 
 // Tracks which document rows are checked on the documents list, shows the
 // selection bar actions, and drives the bulk delete confirmation dialog.
-// Sharing reuses the same checkboxes through the document-share controller.
 export default class extends Controller {
   static targets = [
     "checkbox",

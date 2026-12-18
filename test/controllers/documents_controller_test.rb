@@ -79,8 +79,9 @@ class DocumentsControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, dependent_ai_assistant_path(dependent)
     assert_includes response.body, documents(:advance_directive).title
     assert_includes response.body, "data-controller=\"document-share document-selection\""
-    assert_includes response.body, "Share Documents"
-    assert_includes response.body, "Share Selected"
+    assert_includes response.body, "Share Document"
+    assert_select "input[type=hidden][name='share_event[document_id]']", count: 1
+    assert_select "[data-testid='documents-selection-share']", count: 0
     assert_includes response.body, "Choose care team email"
     assert_includes response.body, "therapist@example.test"
     assert_includes response.body, "data-document-share-target=\"modal\""

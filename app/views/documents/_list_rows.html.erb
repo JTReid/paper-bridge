@@ -4,7 +4,7 @@
       <div class="divide-y divide-border/40">
         <% @documents.each do |document| %>
           <div class="group flex items-center gap-3 px-5 py-4 transition-colors hover:bg-muted/20" data-testid="document-row-<%= document.id %>">
-            <%= check_box_tag "document_selection[]", document.id, false, id: dom_id(document, :share_checkbox), class: "h-4 w-4 rounded border-border text-primary focus:ring-primary", aria: { label: "Select #{document.title}" }, data: { document_share_target: "checkbox", document_selection_target: "checkbox", action: "change->document-selection#update", document_title: document.title, document_filename: document.original_filename, testid: "document-share-checkbox-#{document.id}" } %>
+            <%= check_box_tag "document_selection[]", document.id, false, id: dom_id(document, :share_checkbox), class: "h-4 w-4 rounded border-border text-primary focus:ring-primary", aria: { label: "Select #{document.title}" }, data: { document_selection_target: "checkbox", action: "change->document-selection#update", document_title: document.title, document_filename: document.original_filename, testid: "document-share-checkbox-#{document.id}" } %>
             <%= link_to document_path(document), id: dom_id(document, :link), class: "flex min-w-0 flex-1 items-center gap-4" do %>
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted transition-colors group-hover:bg-primary/5">
                 <%= pb_icon("file-text", class_name: "h-4 w-4 text-muted-foreground") %>
