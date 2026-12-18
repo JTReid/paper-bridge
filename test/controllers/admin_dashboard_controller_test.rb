@@ -39,6 +39,7 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
   test "leaves accounts with a super admin member out of every number" do
     founder_account = accounts(:other)
     founder_account.update!(non_billable: true)
+    add_care_team_member(dependents(:other_dependent), invited_by: users(:other_user))
     founder_account.account_memberships.first.update!(user: users(:super_admin))
     documents(:outside_account).update_columns(status: "failed")
     share_events(:two).update_columns(status: "sent", sent_at: 1.day.ago)
@@ -47,9 +48,22 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
 
     assert_stat "families", 1
     assert_stat "profiles", 2
+    assert_stat "care-teams", 1
+    assert_select "[data-testid='admin-stat-care-teams']", text: /1 member in total/
     assert_stat "documents", 1
     assert_stat "failed-documents", 0
     assert_stat "shared-documents", 0
+  end
+
+  test "counts profiles with a care team and their members" do
+    accounts(:other).update!(non_billable: true)
+    add_care_team_member(dependents(:emma), invited_by: users(:family_admin))
+    add_care_team_member(dependents(:other_dependent), invited_by: users(:other_user))
+
+    get_dashboard
+
+    assert_stat "care-teams", 2
+    assert_select "[data-testid='admin-stat-care-teams']", text: /3 members in total/
   end
 
   test "counts recent activity from the last 30 days" do
@@ -139,6 +153,9 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
       documents(:advance_directive).title,
       documents(:advance_directive).original_filename,
       share_events(:one).recipient_email,
+      care_team_memberships(:emma_therapist).name,
+      care_team_memberships(:emma_therapist).email,
+      care_team_memberships(:emma_therapist).phone_number,
       "What changed this month?"
     ].each { |value| assert_not_includes response.body, value }
   end
@@ -162,6 +179,16 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
         user: users(:family_admin),
         question: "What changed this month?",
         created_at: created_at
+      )
+    end
+
+    def add_care_team_member(dependent, invited_by:)
+      dependent.care_team_memberships.create!(
+        account: dependent.account,
+        invited_by: invited_by,
+        name: "Care Team Member",
+        email: "member-#{dependent.id}@example.test",
+        role: :teacher
       )
     end
 

@@ -21,6 +21,8 @@
         <% end %>
         <%= render "stat", key: "profiles", label: "Profiles", value: @stats.profile_count,
             note: "across all families" %>
+        <%= render "stat", key: "care-teams", label: "Care Teams", value: @stats.care_team_count,
+            note: "#{number_with_delimiter(@stats.care_team_member_count)} #{"member".pluralize(@stats.care_team_member_count)} in total" %>
       </div>
     </section>
 
