@@ -62,7 +62,7 @@ test('active product surfaces pass axe checks', async ({ page }) => {
   await expectAccessible(page);
 
   await page.locator('[data-testid^="document-share-button-"]').first().click();
-  await expect(page.getByRole('dialog', { name: 'Share Documents' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Share Document' })).toBeVisible();
   await expectAccessible(page, { include: ['[data-testid="document-share-dialog"]'] });
 
   await page.getByTestId('document-share-close').click();

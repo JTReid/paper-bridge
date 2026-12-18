@@ -535,8 +535,8 @@ password no longer signs in while the new one does. Mailpit-mode email links
 use `QA_BASE_URL` so the browser stays on the local QA server. The temporary
 account is removed after the scenario.
 
-Single- and multiple-document sharing checks verify captured mail and original
-attachments; validation failures verify that no email was sent. Local SMTP
+One-document sharing checks verify captured mail, the Reply-To header, and that
+only the clicked row's original file is attached; validation failures verify that no email was sent. Local SMTP
 success does not prove SES sandbox status, verified identities, or external
 inbox delivery.
 
@@ -576,9 +576,9 @@ main signed-in product surfaces.
 - Smoke verifies the AI assistant page opens without submitting a query.
 - Smoke verifies the billing page renders the active subscription state.
 - Document sharing can submit to a care team recipient.
-- Mailpit mode verifies single- and multiple-document sharing sends email with
-  the expected recipient, subject, body, and attachments, including the exact
-  original contents for a multiple-document share.
+- Mailpit mode verifies one-document sharing sends email with the expected
+  recipient, Reply-To, subject, body, and single attachment, including the
+  exact original contents when other rows are checked.
 - Mailpit mode verifies the password-reset sender, local email link, password
   update, and sign-in with the replacement password.
 - Browser-native upload form validation guards missing files.

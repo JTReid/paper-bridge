@@ -13,8 +13,10 @@ class ShareEvent < ApplicationRecord
 
   enum :status, STATUSES
 
+  normalizes :reply_to_email, with: ->(value) { value.strip.presence }
+
   validates :recipient_email, :status, presence: true
-  validates :recipient_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
+  validates :recipient_email, :reply_to_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validate :sender_belongs_to_account
 
   def mark_sent!

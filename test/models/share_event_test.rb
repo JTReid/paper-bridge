@@ -24,6 +24,18 @@ class ShareEventTest < ActiveSupport::TestCase
     assert_includes share_event.errors[:recipient_email], "is invalid"
   end
 
+  test "allows an optional reply-to email but rejects a malformed one" do
+    share_event = share_events(:one)
+
+    share_event.reply_to_email = "  "
+    assert share_event.valid?
+    assert_nil share_event.reply_to_email
+
+    share_event.reply_to_email = "not-an-email"
+    assert_not share_event.valid?
+    assert_includes share_event.errors[:reply_to_email], "is invalid"
+  end
+
   test "marks share events sent and failed" do
     share_event = share_events(:one)
 

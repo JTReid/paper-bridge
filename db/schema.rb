@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_13_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_145205) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vector"
@@ -359,6 +359,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_13_000100) do
     t.text "error_message"
     t.text "message"
     t.string "recipient_email", null: false
+    t.string "reply_to_email"
     t.bigint "sender_id", null: false
     t.datetime "sent_at"
     t.string "status", default: "pending", null: false

@@ -40,8 +40,8 @@ ported from Scoutspace.
   sender, recipient email, message metadata, status, sent timestamp, and errors.
 - `SharedDocument` joins shared documents to a share event and enforces account
   ownership consistency.
-- `DocumentShareMailer` sends the currently selected documents as email
-  attachments. Tokenized external sharing links are not implemented yet.
+- `DocumentShareMailer` sends one document's full summary in the email body
+  with its original file attached. Tokenized external sharing links are not implemented yet.
 - `BillingSubscription` stores account-level Stripe customer, subscription,
   price, status, period, cancellation, and latest webhook event state. Account
   access checks flow through `Account#subscription_active?`.

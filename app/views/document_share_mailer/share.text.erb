@@ -1,15 +1,13 @@
-<%= @share_event.sender.name.presence || @share_event.sender.email %> shared <%= pluralize(@documents.count, "PaperBridge document") %> with you.
+<%= @share_event.sender.name.presence || @share_event.sender.email %> shared a PaperBridge document with you.
 
 <% if @share_event.message.present? %>
 <%= @share_event.message %>
 
 <% end %>
-Original files are attached to this email.
+<%= @document.title %><%= @document.category.present? ? " (#{@document.category.humanize})" : "" %>
+<% if @summary %>
 
-Documents:
-<% @documents.each do |document| %>
-- <%= document.title %><%= document.category.present? ? " (#{document.category.humanize})" : "" %>
-<% if document.summary.to_h["summary"].present? %>
-  <%= truncate(document.summary.to_h["summary"], length: 240) %>
+<%= @summary %>
 <% end %>
-<% end %>
+
+The original file is attached to this email.

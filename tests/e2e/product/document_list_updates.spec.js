@@ -25,7 +25,7 @@ test('upload completion updates rows and counts while keeping the share dialog, 
   const uploadedId = Number((await uploadedRow.getAttribute('data-testid')).replace('document-row-', ''));
   await uploadedRow.getByRole('checkbox').check();
   await page.getByTestId('documents-search-field').fill('an unfinished search');
-  await page.getByTestId('documents-selection-share').click();
+  await uploadedRow.locator('[data-testid^="document-share-button-"]').click();
   await page.getByTestId('document-share-recipient-email').fill('teacher@example.test');
   await page.getByTestId('document-share-message').fill('Keep these notes while processing finishes.');
 
